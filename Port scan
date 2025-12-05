@@ -1,0 +1,42 @@
+import socket
+from urllib.parse import urlparse
+
+def get_ip_from_url(target):
+    """
+    Convert URL/domain to IP address
+    """
+    try:
+        parsed = urlparse(target)
+        hostname = parsed.netloc if parsed.netloc else parsed.path
+        return socket.gethostbyname(hostname)
+    except Exception as e:
+        print(f"[!] Error resolving IP: {e}")
+        return None
+
+
+def scan_port(ip, port):
+    """
+    Check if a port is open
+    """
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(0.5)
+    try:
+        s.connect((ip, port))
+        s.close()
+        return True
+    except:
+        return False
+
+
+def start_scan(target, start_port, end_port):
+    print("\n==============================")
+    print("     PYTHON PORT SCANNER      ")
+    print("==============================\n")
+
+    ip = get_ip_from_url(target)
+    if not ip:
+        return
+
+    print(f"Target URL/IP : {target}")
+    print(f"Resolved IP   : {ip}")
+    print(f"Scanning Ports: {start_p
